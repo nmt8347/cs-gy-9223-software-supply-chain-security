@@ -1,6 +1,6 @@
 import argparse
-from util import extract_public_key, verify_artifact_signature
-from merkle_proof import (
+from src.rekor_monitor_nmt8347.util import extract_public_key, verify_artifact_signature
+from src.rekor_monitor_nmt8347.merkle_proof import (
     DefaultHasher,
     verify_consistency,
     verify_inclusion,
