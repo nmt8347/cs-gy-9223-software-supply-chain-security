@@ -15,6 +15,7 @@ dependencies = [
 [tool.poetry]
 name = "rekor_monitor_nmt8347"
 package-mode = true
+dependencies = {requests = ">=2.34.2,<3.0.0", cryptography = ">=50.0.2,<51.0.0"}
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
