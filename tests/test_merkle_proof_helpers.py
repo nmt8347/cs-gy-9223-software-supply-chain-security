@@ -1,6 +1,6 @@
 import pytest
 
-from merkle_proof import (
+from src.rekor_monitor_nmt8347.merkle_proof import (
     DefaultHasher,
     RootMismatchError,
     chain_border_right,

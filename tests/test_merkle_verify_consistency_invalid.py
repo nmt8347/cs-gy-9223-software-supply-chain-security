@@ -1,7 +1,7 @@
 import pytest
 
 import merkle_reference as ref
-from merkle_proof import DefaultHasher, RootMismatchError, verify_consistency
+from src.rekor_monitor_nmt8347.merkle_proof import DefaultHasher, RootMismatchError, verify_consistency
 
 SIZE1, SIZE2 = 3, 7
 

@@ -1,6 +1,6 @@
 from cryptography.hazmat.primitives import serialization
 
-import util
+import src.rekor_monitor_nmt8347.util as util
 from crypto_helpers import make_cert_pem, make_ec_key, public_pem
 
 

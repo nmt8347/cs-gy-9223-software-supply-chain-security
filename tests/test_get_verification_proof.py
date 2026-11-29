@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-import main
+import src.rekor_monitor_nmt8347.main as main
 
 
 def test_get_verification_proof_builds_expected_dict():

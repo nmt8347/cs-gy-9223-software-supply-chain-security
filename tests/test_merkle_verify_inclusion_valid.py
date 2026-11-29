@@ -1,7 +1,7 @@
 import pytest
 
 import merkle_reference as ref
-from merkle_proof import DefaultHasher, verify_inclusion
+from src.rekor_monitor_nmt8347.merkle_proof import DefaultHasher, verify_inclusion
 
 
 @pytest.mark.parametrize("size", range(1, 18))

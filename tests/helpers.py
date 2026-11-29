@@ -14,7 +14,7 @@ def make_response(status_code=200, payload=None):
 
 def run_main(monkeypatch, *argv):
     """Invoke main.main() with the given CLI arguments."""
-    import main
+    import src.rekor_monitor_nmt8347.main as main
 
     monkeypatch.setattr("sys.argv", ["main.py", *argv])
     main.main()

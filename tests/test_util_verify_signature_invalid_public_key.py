@@ -1,6 +1,6 @@
 import pytest
 
-import util
+import src.rekor_monitor_nmt8347.util as util
 
 
 @pytest.mark.parametrize("bad_key", [b"", b"not a pem key"])

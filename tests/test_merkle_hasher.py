@@ -1,6 +1,6 @@
 import hashlib
 
-from merkle_proof import DefaultHasher, Hasher
+from src.rekor_monitor_nmt8347.merkle_proof import DefaultHasher, Hasher
 
 
 def test_hasher_applies_rfc6962_domain_separation():

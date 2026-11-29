@@ -1,6 +1,6 @@
 import pytest
 
-import util
+import src.rekor_monitor_nmt8347.util as util
 
 
 @pytest.mark.parametrize("bad_cert", [b"", b"not a certificate", b"-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----\n"])

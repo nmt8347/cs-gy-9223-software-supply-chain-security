@@ -1,6 +1,6 @@
 import pytest
 
-import main
+import src.rekor_monitor_nmt8347.main as main
 from helpers import LOG_INDEX
 
 

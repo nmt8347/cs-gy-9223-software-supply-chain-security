@@ -3,7 +3,7 @@ import binascii
 import pytest
 
 import merkle_reference as ref
-from merkle_proof import DefaultHasher, RootMismatchError, verify_inclusion
+from src.rekor_monitor_nmt8347.merkle_proof import DefaultHasher, RootMismatchError, verify_inclusion
 
 SIZE = 8
 INDEX = 2

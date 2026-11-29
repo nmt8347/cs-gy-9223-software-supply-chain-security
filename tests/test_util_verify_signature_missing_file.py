@@ -1,6 +1,6 @@
 import pytest
 
-import util
+import src.rekor_monitor_nmt8347.util as util
 from crypto_helpers import make_ec_key, public_pem
 
 

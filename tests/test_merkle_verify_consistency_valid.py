@@ -1,7 +1,7 @@
 import pytest
 
 import merkle_reference as ref
-from merkle_proof import DefaultHasher, verify_consistency
+from src.rekor_monitor_nmt8347.merkle_proof import DefaultHasher, verify_consistency
 
 MAX_SIZE = 17
 

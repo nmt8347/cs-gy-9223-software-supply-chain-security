@@ -3,7 +3,7 @@ import hashlib
 
 import pytest
 
-from merkle_proof import compute_leaf_hash
+from src.rekor_monitor_nmt8347.merkle_proof import compute_leaf_hash
 
 
 def test_compute_leaf_hash_matches_rfc6962_leaf_hash():

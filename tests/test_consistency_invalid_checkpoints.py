@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 import pytest
 
-import main
+import src.rekor_monitor_nmt8347.main as main
 from helpers import PREV_ROOT, TREE_ID
 
 

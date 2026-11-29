@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-import main
+import src.rekor_monitor_nmt8347.main as main
 from helpers import PREV_ROOT, PREV_SIZE, TREE_ID, make_response
 
 

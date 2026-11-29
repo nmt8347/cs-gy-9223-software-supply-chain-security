@@ -1,7 +1,7 @@
 import pytest
 
 import merkle_reference as ref
-from merkle_proof import DefaultHasher, root_from_inclusion_proof
+from src.rekor_monitor_nmt8347.merkle_proof import DefaultHasher, root_from_inclusion_proof
 
 
 def test_root_from_inclusion_proof_returns_reference_root():
