@@ -14,6 +14,7 @@ dependencies = [
 ]
 
 [tool.poetry]
+name = "rekor_monitor_nmt8347"
 package-mode = true
 
 [build-system]
