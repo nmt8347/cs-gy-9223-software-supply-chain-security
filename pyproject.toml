@@ -43,7 +43,7 @@ max-line-length = 88
 
 [tool.mypy]
 python_version = 3.11
-files = ["main.py", "merkle_proof.py", "util.py"]
+files = ["src/rekor_monitor_nmt8347/main.py", "src/rekor_monitor_nmt8347/merkle_proof.py", "src/rekor_monitor_nmt8347/util.py"]
 
 [tool.bandit]
 exclude_dirs = [".venv", ".mypy_cache", "__pycache__"]
@@ -53,9 +53,9 @@ testpaths = ["tests"]
 
 [tool.coverage.run]
 include = [
-    "main.py",
-    "util.py",
-    "merkle_proof.py"
+    "src/rekor_monitor_nmt8347/main.py",
+    "src/rekor_monitor_nmt8347/util.py",
+    "src/rekor_monitor_nmt8347/merkle_proof.py"
 ]
 omit = [".venv/*", "tests/*"]
 branch = true
