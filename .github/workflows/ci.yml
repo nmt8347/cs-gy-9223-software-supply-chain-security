@@ -43,3 +43,20 @@ jobs:
                 poetry run flake8 src tests || status=$?
                 echo "Exit code: $status - if non-zero, Flake8 found issues"
                 exit "$status"
+
+    sast_bandit:
+        runs-on: ubuntu-latest
+        permissions:
+            # required for all workflows
+            security-events: write
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
+            - name: Set up Python
+              uses: actions/setup-python@v6             # https://github.com/actions/setup-python/tree/v6
+              with:
+                python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
+            - name: Run Bandit for SAST                 
+              uses: PyCQA/bandit-action@v1              # https://bandit.readthedocs.io/en/latest/ci-cd/github-actions.html
+              with:
+                configfile: pyproject.toml              # https://github.com/PyCQA/bandit-action
