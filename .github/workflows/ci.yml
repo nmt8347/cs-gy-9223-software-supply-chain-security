@@ -72,3 +72,19 @@ jobs:
                 python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
             - name: Secret scanning with Trufflehog
               uses: trufflesecurity/trufflehog@main     # https://github.com/marketplace/actions/trufflehog-oss#octocat-trufflehog-github-action
+
+    testing_and_coverage_pytest:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
+            - name: Set up Python
+              uses: actions/setup-python@v6             # https://github.com/actions/setup-python/tree/v6
+              with:
+                python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
+            - name: Testing & coverage with Pytest
+              run: |
+                status=0
+                poetry run pytest --cov --cov-report=html tests || status=$?
+                echo "Exit code: $status - if non-zero, tests failed"
+                exit "$status"
