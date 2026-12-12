@@ -27,3 +27,19 @@ jobs:
                 options: "--check --verbose"
                 src: "./src ./tests"
                 use_pyproject: true
+
+    linter_flake8:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
+            - name: Set up Python
+              uses: actions/setup-python@v6             # https://github.com/actions/setup-python/tree/v6
+              with:
+                python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
+            - name: Run Flake8 for linting
+              run: |
+                status=0
+                poetry run flake8 src tests || status=$?
+                echo "Exit code: $status - if non-zero, Flake8 found issues"
+                exit "$status"
