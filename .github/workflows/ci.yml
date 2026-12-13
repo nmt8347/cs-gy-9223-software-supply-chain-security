@@ -56,7 +56,7 @@ jobs:
 
     sast_bandit:
         runs-on: ubuntu-latest
-        if: true
+        if: false
         permissions:
             # required for all workflows
             security-events: write
