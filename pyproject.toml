@@ -1,6 +1,6 @@
 [project]
 name = "rekor_monitor_nmt8347"
-version = "0.1.0"
+version = "0.1.1"
 description = "This is the rekor monitor library developed for assignments 1, 2, and 4 of NYU Tandon's CS-GY 9223 Software Supply Chain Security course"
 authors = [
     {name = "Neil Thakur", email = "nmt8347@nyu.edu"}
