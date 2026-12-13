@@ -14,7 +14,6 @@ on:
 jobs:
     code_formatter_black:
         runs-on: ubuntu-latest
-        if: false
         steps:
             - name: Check out repository
               uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
@@ -31,7 +30,6 @@ jobs:
 
     linter_flake8:
         runs-on: ubuntu-latest
-        if: false
         steps:
             - name: Check out repository
               uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
@@ -56,7 +54,6 @@ jobs:
 
     sast_bandit:
         runs-on: ubuntu-latest
-        if: false
         permissions:
             # required for all workflows
             security-events: write
@@ -80,7 +77,6 @@ jobs:
 
     secret_scanning_trufflehog:
         runs-on: ubuntu-latest
-        if: false
         steps:
             - name: Check out repository
               uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
