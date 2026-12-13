@@ -2,8 +2,11 @@
 
 Command-line tool that verifies entries and state of the Sigstore Rekor public transparency log (`https://rekor.sigstore.dev`). Built for NYU CS-GY 9223, Software Supply Chain Security.
 
-## Status
+## GitHub Workflow Build Status
 [![CI Pipeline (nmt8347)](https://github.com/nmt8347/cs-gy-9223-software-supply-chain-security/actions/workflows/ci.yml/badge.svg)](https://github.com/nmt8347/cs-gy-9223-software-supply-chain-security/actions/workflows/ci.yml)
+
+## OpenSSF Scorecard
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nmt8347/cs-gy-9223-software-supply-chain-security/badge)](https://scorecard.dev/viewer/?uri=github.com/nmt8347/cs-gy-9223-software-supply-chain-security)
 
 ## Functionality
 
