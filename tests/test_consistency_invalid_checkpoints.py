@@ -26,10 +26,16 @@ from helpers import PREV_ROOT, TREE_ID
 )
 def test_consistency_rejects_invalid_checkpoints(prev, expected_message, capsys):
     latest = {"treeID": TREE_ID, "treeSize": 100, "rootHash": "latestroot"}
+    # with (
+    #     patch("main.get_latest_checkpoint", return_value=latest),
+    #     patch("main.requests.get") as mock_get,
+    #     patch("main.verify_consistency") as mock_verify,
+    # ):
+    #     main.consistency(prev)
     with (
-        patch("main.get_latest_checkpoint", return_value=latest),
-        patch("main.requests.get") as mock_get,
-        patch("main.verify_consistency") as mock_verify,
+        patch.object(main, "get_latest_checkpoint", return_value=latest),
+        patch.object(main.requests, "get") as mock_get,
+        patch.object(main, "verify_consistency") as mock_verify,
     ):
         main.consistency(prev)
 
