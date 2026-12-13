@@ -106,7 +106,7 @@ jobs:
               id: attest_sbom
               uses: actions/attest@v4
               with:
-                sbom-path: '${{ github.workspace }}/sbom.spdx.json'
+                sbom-path: '${{ github.workspace }}/sbom.cdx.json'
                 subject-path: '${{ github.workspace }}/dist/*.whl'
             
             - name: Print attestation details
