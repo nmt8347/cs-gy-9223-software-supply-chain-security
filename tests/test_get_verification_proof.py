@@ -16,8 +16,8 @@ def test_get_verification_proof_builds_expected_dict():
         },
     }
     with (
-        patch("main.get_log_entry", return_value=entry),
-        patch("main.compute_leaf_hash", return_value="leafhash") as mock_leaf,
+        patch.object(main, "get_log_entry", return_value=entry),
+        patch.object(main, "compute_leaf_hash", return_value="leafhash") as mock_leaf,
     ):
         proof = main.get_verification_proof(7)
 
@@ -30,5 +30,5 @@ def test_get_verification_proof_builds_expected_dict():
         "leaf_hash": "leafhash",
     }
 
-    with patch("main.get_log_entry", return_value=None):
+    with patch.object(main, "get_log_entry", return_value=None):
         assert main.get_verification_proof(7) is None

@@ -28,11 +28,11 @@ def test_inclusion_success_verifies_signature_and_proof(capsys, tmp_path):
     }
 
     with (
-        patch("main.get_log_entry", return_value=entry),
-        patch("main.extract_public_key", return_value="pubkey") as mock_key,
-        patch("main.verify_artifact_signature") as mock_sig,
-        patch("main.get_verification_proof", return_value=proof),
-        patch("main.verify_inclusion") as mock_incl,
+        patch.object(main, "get_log_entry", return_value=entry),
+        patch.object(main, "extract_public_key", return_value="pubkey") as mock_key,
+        patch.object(main, "verify_artifact_signature") as mock_sig,
+        patch.object(main, "get_verification_proof", return_value=proof),
+        patch.object(main, "verify_inclusion") as mock_incl,
     ):
         main.inclusion(LOG_INDEX, str(artifact))
 

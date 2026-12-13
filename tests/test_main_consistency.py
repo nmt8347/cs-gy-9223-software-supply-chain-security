@@ -1,10 +1,11 @@
 from unittest.mock import patch
 
+import src.rekor_monitor_nmt8347.main as main
 from helpers import PREV_ROOT, PREV_SIZE, TREE_ID, run_main
 
 
 def test_main_consistency_builds_prev_checkpoint_and_dispatches(monkeypatch):
-    with patch("main.consistency") as mock_cons:
+    with patch.object(main, "consistency") as mock_cons:
         run_main(
             monkeypatch,
             "--consistency",
@@ -22,7 +23,7 @@ def test_main_consistency_builds_prev_checkpoint_and_dispatches(monkeypatch):
 
 
 def test_main_consistency_with_debug_passes_debug_true(monkeypatch):
-    with patch("main.consistency") as mock_cons:
+    with patch.object(main, "consistency") as mock_cons:
         run_main(
             monkeypatch,
             "-d",
