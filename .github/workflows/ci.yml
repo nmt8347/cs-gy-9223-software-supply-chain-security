@@ -44,7 +44,7 @@ jobs:
                 python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
                 cache: "poetry"
             - name: Install Python dependencies
-              run: poetry install --no-interaction
+              run: poetry install --no-interaction --only dev
             - name: Run Flake8 for linting
               run: |
                 status=0
