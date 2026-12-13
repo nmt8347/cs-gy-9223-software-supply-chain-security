@@ -15,9 +15,10 @@ def test_get_verification_proof_builds_expected_dict():
             }
         },
     }
-    with patch("main.get_log_entry", return_value=entry), patch(
-        "main.compute_leaf_hash", return_value="leafhash"
-    ) as mock_leaf:
+    with (
+        patch("main.get_log_entry", return_value=entry),
+        patch("main.compute_leaf_hash", return_value="leafhash") as mock_leaf,
+    ):
         proof = main.get_verification_proof(7)
 
     mock_leaf.assert_called_once_with("BODY")

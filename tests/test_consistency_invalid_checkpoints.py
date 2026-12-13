@@ -26,9 +26,11 @@ from helpers import PREV_ROOT, TREE_ID
 )
 def test_consistency_rejects_invalid_checkpoints(prev, expected_message, capsys):
     latest = {"treeID": TREE_ID, "treeSize": 100, "rootHash": "latestroot"}
-    with patch("main.get_latest_checkpoint", return_value=latest), patch(
-        "main.requests.get"
-    ) as mock_get, patch("main.verify_consistency") as mock_verify:
+    with (
+        patch("main.get_latest_checkpoint", return_value=latest),
+        patch("main.requests.get") as mock_get,
+        patch("main.verify_consistency") as mock_verify,
+    ):
         main.consistency(prev)
 
     mock_get.assert_not_called()

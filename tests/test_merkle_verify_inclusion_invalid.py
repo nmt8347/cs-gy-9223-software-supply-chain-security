@@ -3,7 +3,11 @@ import binascii
 import pytest
 
 import merkle_reference as ref
-from src.rekor_monitor_nmt8347.merkle_proof import DefaultHasher, RootMismatchError, verify_inclusion
+from src.rekor_monitor_nmt8347.merkle_proof import (
+    DefaultHasher,
+    RootMismatchError,
+    verify_inclusion,
+)
 
 SIZE = 8
 INDEX = 2
@@ -24,7 +28,12 @@ def test_verify_inclusion_rejects_wrong_root(case):
 
     with pytest.raises(RootMismatchError):
         verify_inclusion(
-            DefaultHasher, INDEX, SIZE, case["leaf"].hex(), ref.hexlist(case["proof"]), bad_root
+            DefaultHasher,
+            INDEX,
+            SIZE,
+            case["leaf"].hex(),
+            ref.hexlist(case["proof"]),
+            bad_root,
         )
 
 
@@ -33,7 +42,12 @@ def test_verify_inclusion_rejects_wrong_leaf_hash(case):
 
     with pytest.raises(RootMismatchError):
         verify_inclusion(
-            DefaultHasher, INDEX, SIZE, wrong_leaf, ref.hexlist(case["proof"]), case["root"].hex()
+            DefaultHasher,
+            INDEX,
+            SIZE,
+            wrong_leaf,
+            ref.hexlist(case["proof"]),
+            case["root"].hex(),
         )
 
 

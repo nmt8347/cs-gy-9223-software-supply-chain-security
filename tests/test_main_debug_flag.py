@@ -7,9 +7,11 @@ from helpers import run_main
 
 @pytest.mark.parametrize("flag", ["-d", "--debug"])
 def test_main_debug_flag_prints_banner(flag, monkeypatch, capsys):
-    with patch("main.get_latest_checkpoint") as mock_cp, patch(
-        "main.inclusion"
-    ) as mock_incl, patch("main.consistency") as mock_cons:
+    with (
+        patch("main.get_latest_checkpoint") as mock_cp,
+        patch("main.inclusion") as mock_incl,
+        patch("main.consistency") as mock_cons,
+    ):
         run_main(monkeypatch, flag)
 
     assert "enabled debug mode" in capsys.readouterr().out

@@ -1,7 +1,11 @@
 import pytest
 
 import merkle_reference as ref
-from src.rekor_monitor_nmt8347.merkle_proof import DefaultHasher, RootMismatchError, verify_consistency
+from src.rekor_monitor_nmt8347.merkle_proof import (
+    DefaultHasher,
+    RootMismatchError,
+    verify_consistency,
+)
 
 SIZE1, SIZE2 = 3, 7
 
@@ -73,4 +77,6 @@ def test_verify_consistency_rejects_fork_with_different_history():
 
 def test_verify_consistency_equal_sizes_with_different_roots_mismatch():
     with pytest.raises(RootMismatchError):
-        verify_consistency(DefaultHasher, 5, 5, [], bytes(32).hex(), (b"\x01" * 32).hex())
+        verify_consistency(
+            DefaultHasher, 5, 5, [], bytes(32).hex(), (b"\x01" * 32).hex()
+        )

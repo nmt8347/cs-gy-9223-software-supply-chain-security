@@ -27,16 +27,16 @@ def test_inclusion_success_verifies_signature_and_proof(capsys, tmp_path):
         "root_hash": "root",
     }
 
-    with patch("main.get_log_entry", return_value=entry), patch(
-        "main.extract_public_key", return_value="pubkey"
-    ) as mock_key, patch("main.verify_artifact_signature") as mock_sig, patch(
-        "main.get_verification_proof", return_value=proof
-    ), patch("main.verify_inclusion") as mock_incl:
+    with (
+        patch("main.get_log_entry", return_value=entry),
+        patch("main.extract_public_key", return_value="pubkey") as mock_key,
+        patch("main.verify_artifact_signature") as mock_sig,
+        patch("main.get_verification_proof", return_value=proof),
+        patch("main.verify_inclusion") as mock_incl,
+    ):
         main.inclusion(LOG_INDEX, str(artifact))
 
     mock_key.assert_called_once_with(b"cert")
     mock_sig.assert_called_once_with(b"sig", "pubkey", str(artifact))
-    mock_incl.assert_called_once_with(
-        main.DefaultHasher, 5, 10, "leaf", ["h1"], "root"
-    )
+    mock_incl.assert_called_once_with(main.DefaultHasher, 5, 10, "leaf", ["h1"], "root")
     assert "Successfully verified inclusion" in capsys.readouterr().out

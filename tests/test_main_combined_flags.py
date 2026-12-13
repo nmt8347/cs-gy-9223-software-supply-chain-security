@@ -7,13 +7,13 @@ def test_main_runs_all_requested_operations_in_order(monkeypatch):
     calls = []
     checkpoint = {"treeID": TREE_ID, "treeSize": 100, "rootHash": "abc"}
 
-    with patch(
-        "main.get_latest_checkpoint",
-        side_effect=lambda debug: calls.append("checkpoint") or checkpoint,
-    ), patch(
-        "main.inclusion", side_effect=lambda *a: calls.append("inclusion")
-    ), patch(
-        "main.consistency", side_effect=lambda *a: calls.append("consistency")
+    with (
+        patch(
+            "main.get_latest_checkpoint",
+            side_effect=lambda debug: calls.append("checkpoint") or checkpoint,
+        ),
+        patch("main.inclusion", side_effect=lambda *a: calls.append("inclusion")),
+        patch("main.consistency", side_effect=lambda *a: calls.append("consistency")),
     ):
         run_main(
             monkeypatch,

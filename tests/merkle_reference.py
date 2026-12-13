@@ -3,6 +3,7 @@
 Deliberately does not import merkle_proof, so the tests cross-check the
 implementation under test against the RFC definitions (section 2.1).
 """
+
 import hashlib
 
 

@@ -14,4 +14,6 @@ def test_verify_inclusion_accepts_valid_proofs_for_every_index(size):
         leaf = ref.leaf_hash(leaves[index]).hex()
 
         # Returns None and does not raise.
-        assert verify_inclusion(DefaultHasher, index, size, leaf, proof, tree_root) is None
+        assert (
+            verify_inclusion(DefaultHasher, index, size, leaf, proof, tree_root) is None
+        )
