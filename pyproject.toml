@@ -49,8 +49,9 @@ files = ["src/rekor_monitor_nmt8347/main.py", "src/rekor_monitor_nmt8347/merkle_
 [tool.bandit]
 exclude_dirs = [".venv", ".mypy_cache", "__pycache__", "assignment2-artifacts", "assignment4-artifacts"]
 
-[pytest]
+[tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src", "src/rekor_monitor_nmt8347", "tests"]
 
 [tool.coverage.run]
 include = [
