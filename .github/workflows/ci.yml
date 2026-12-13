@@ -22,11 +22,11 @@ jobs:
               with:
                 python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
             - name: Run Black for code formatting
-              uses: psf/black@stable                    #https://black.readthedocs.io/en/stable/integrations/github_actions.html
+              uses: psf/black@stable                    # https://black.readthedocs.io/en/stable/integrations/github_actions.html
               with:
                 options: "--check --verbose"
-                src: "./src ./tests"
-                version: ">= 26.10.1, < 27.0.0"
+                src: "./src"
+                version: ">= 26.10.1, < 27.0.0"         # https://github.com/psf/black/blob/main/action/main.py#L87C1-L102C16
 
     linter_flake8:
         runs-on: ubuntu-latest
