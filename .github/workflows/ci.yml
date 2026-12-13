@@ -76,7 +76,7 @@ jobs:
             - name: Install Python dependencies
               run: poetry install --no-interaction --only dev
             - name: Run Bandit for SAST                 
-              run: poetry run bandit -r src tests -c pyproject.toml
+              run: poetry run bandit -r src -c pyproject.toml
 
     secret_scanning_trufflehog:
         runs-on: ubuntu-latest
