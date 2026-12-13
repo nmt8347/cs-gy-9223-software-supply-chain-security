@@ -47,7 +47,7 @@ python_version = 3.11
 files = ["src/rekor_monitor_nmt8347/main.py", "src/rekor_monitor_nmt8347/merkle_proof.py", "src/rekor_monitor_nmt8347/util.py"]
 
 [tool.bandit]
-exclude_dirs = [".venv", ".mypy_cache", "__pycache__"]
+exclude_dirs = [".venv", ".mypy_cache", "__pycache__", "assignment2-artifacts", "assignment4-artifacts"]
 
 [pytest]
 testpaths = ["tests"]
