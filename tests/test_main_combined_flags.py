@@ -14,8 +14,12 @@ def test_main_runs_all_requested_operations_in_order(monkeypatch):
             "get_latest_checkpoint",
             side_effect=lambda debug: calls.append("checkpoint") or checkpoint,
         ),
-        patch.object(main, "inclusion", side_effect=lambda *a: calls.append("inclusion")),
-        patch.object(main, "consistency", side_effect=lambda *a: calls.append("consistency")),
+        patch.object(
+            main, "inclusion", side_effect=lambda *a: calls.append("inclusion")
+        ),
+        patch.object(
+            main, "consistency", side_effect=lambda *a: calls.append("consistency")
+        ),
     ):
         run_main(
             monkeypatch,

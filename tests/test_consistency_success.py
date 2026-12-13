@@ -12,7 +12,9 @@ def test_consistency_success_fetches_proof_when_sizes_differ(capsys):
     with (
         patch.object(main, "get_latest_checkpoint", return_value=latest),
         patch.object(
-            main.requests, "get", return_value=make_response(200, {"hashes": ["a", "b"]})
+            main.requests,
+            "get",
+            return_value=make_response(200, {"hashes": ["a", "b"]}),
         ) as mock_get,
         patch.object(main, "verify_consistency") as mock_verify,
     ):
