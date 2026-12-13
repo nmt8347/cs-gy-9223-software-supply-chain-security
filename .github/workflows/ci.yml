@@ -20,7 +20,8 @@ jobs:
             - name: Set up Python
               uses: actions/setup-python@v6             # https://github.com/actions/setup-python/tree/v6
               with:
-                python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
+                #python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
+                python-version: "3.11"
             - name: Run Black for code formatting
               uses: psf/black@stable                    #https://black.readthedocs.io/en/stable/integrations/github_actions.html
               with:
