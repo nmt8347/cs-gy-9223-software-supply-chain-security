@@ -25,7 +25,7 @@ jobs:
               uses: psf/black@stable                    # https://black.readthedocs.io/en/stable/integrations/github_actions.html
               with:
                 options: "--check --verbose"
-                src: "./src"
+                src: "./src ./tests"
                 version: ">= 26.10.1, < 27.0.0"         # https://github.com/psf/black/blob/main/action/main.py#L87C1-L102C16
 
     linter_flake8:
