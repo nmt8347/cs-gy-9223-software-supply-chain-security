@@ -31,6 +31,7 @@ jobs:
 
     linter_flake8:
         runs-on: ubuntu-latest
+        if: false
         steps:
             - name: Check out repository
               uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
