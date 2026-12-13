@@ -8,9 +8,113 @@ on:
 jobs:
     build_poetry:
         runs-on: ubuntu-latest
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
+
+            - name: Install Poetry via pipx
+              run: |
+                pipx install poetry
+                poetry config virtualenvs.in-project true
+
+            - name: Set up Python
+              uses: actions/setup-python@v6             # https://github.com/actions/setup-python/tree/v6
+              with:
+                python-version: "3.11"
+                cache: "poetry"
+
+            - name: Build package
+              run: poetry build
+            
+            # Upload the generated files to GitHub's temporary storage
+            - name: Upload dist artifacts (.whl --> Python wheel) & (.tar.gz --> source distribution) to GitHub's temporary storage
+              uses: actions/upload-artifact@v4
+              with:
+                name: poetry-build-artifacts         # Label for this bundle of files
+                path: dist/                          # Folder or file path to upload
+                retention-days: 1                    # Optional: auto-delete after 5 days (default is 90)
+            
+            - name: Extract version from pyproject.toml to file
+              run: poetry version --short > version.txt
+            
+            # Upload the generated files to GitHub's temporary storage
+            - name: Upload version file to GitHub's temporary storage
+              uses: actions/upload-artifact@v4
+              with:
+                name: version-file
+                path: version.txt
+                retention-days: 1
     
     generate_sbom_cyclonedx_py:
         runs-on: ubuntu-latest
+        steps:
+            - name: Check out repository
+              uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
+
+            - name: Install Poetry via pipx
+              run: |
+                pipx install poetry
+                poetry config virtualenvs.in-project true
+
+            - name: Set up Python
+              uses: actions/setup-python@v6             # https://github.com/actions/setup-python/tree/v6
+              with:
+                python-version: "3.11"
+                cache: "poetry"
+
+            - name: Install Python dependencies
+              run: poetry install --no-interaction
+            
+            - name: Generate SBOM with CycloneDX
+              run: cyclonedx-py poetry --output-format JSON --output-file sbom.cdx.json
+
+            # Upload the generated files to GitHub's temporary storage
+            - name: Upload SBOM artifacts (.sbom.cdx.json --> SBOM file) to GitHub's temporary storage
+              uses: actions/upload-artifact@v4
+              with:
+                name: sbom-artifacts                 # Label for this bundle of files
+                path: sbom.cdx.json                  # Folder or file path to upload
+                retention-days: 1                    # Optional: auto-delete after 5 days (default is 90)
 
     attest_sbom_upload_to_github:
         runs-on: ubuntu-latest
+        needs: [build_poetry, generate_sbom_cyclonedx_py]
+        steps:
+            - name: Download SBOM artifacts
+              uses: actions/download-artifact@v4
+              with:
+                name: sbom-artifacts
+                path: sbom.cdx.json
+            
+            - name: Download dist artifacts
+              uses: actions/download-artifact@v4
+              with:
+                name: poetry-build-artifacts
+                path: dist/
+            
+            - name: Download version file
+              uses: actions/download-artifact@v4
+              with:
+                name: version-file
+                path: version.txt
+            
+            - name: Attest SBOM
+              id: attest_sbom
+              uses: actions/attest@v4
+              with:
+                sbom-path: '${{ github.workspace }}/sbom.spdx.json'
+                subject-path: '${{ github.workspace }}/dist/*.whl'
+            
+            - name: Print attestation details
+              run: |
+                echo "Attestation URL: ${{ steps.attest_sbom.outputs.attestation-url }}"
+                echo "Bundle saved at: ${{ steps.attest_sbom.outputs.bundle-path }}"
+            
+            - name: Release to GitHub
+              uses: softprops/action-gh-release@v3
+              if: github.ref_type == 'tag'
+              with:
+                files: |
+                    ${{ steps.attest_sbom.outputs.bundle-path }}
+                    ${{ github.workspace }}/dist/*.whl
+                    ${{ github.workspace }}/dist/*.tar.gz
