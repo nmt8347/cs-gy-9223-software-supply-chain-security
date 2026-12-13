@@ -76,12 +76,7 @@ jobs:
             - name: Install Python dependencies
               run: poetry install --no-interaction --only dev
             - name: Run Bandit for SAST                 
-              run: poetry run bandit -r src tests -o bandit.sarif -f sarif -c pyproject.toml
-            - name: Upload SARIF file
-              if: always()
-              uses: github/codeql-action/upload-sarif@v3  # https://github.com/github/codeql-action/tree/v3/upload-sarif; suggestion from Gemini
-              with:
-                sarif_file: bandit.sarif
+              run: poetry run bandit -r src tests -c pyproject.toml
 
     secret_scanning_trufflehog:
         runs-on: ubuntu-latest
