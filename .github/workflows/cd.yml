@@ -28,7 +28,7 @@ jobs:
             
             # Upload the generated files to GitHub's temporary storage
             - name: Upload dist artifacts (.whl --> Python wheel) & (.tar.gz --> source distribution) to GitHub's temporary storage
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                 name: poetry-build-artifacts         # Label for this bundle of files
                 path: dist/                          # Folder or file path to upload
@@ -39,7 +39,7 @@ jobs:
             
             # Upload the generated files to GitHub's temporary storage
             - name: Upload version file to GitHub's temporary storage
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                 name: version-file
                 path: version.txt
@@ -70,7 +70,7 @@ jobs:
 
             # Upload the generated files to GitHub's temporary storage
             - name: Upload SBOM artifacts (.sbom.cdx.json --> SBOM file) to GitHub's temporary storage
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                 name: sbom-artifacts                 # Label for this bundle of files
                 path: sbom.cdx.json                  # Folder or file path to upload
