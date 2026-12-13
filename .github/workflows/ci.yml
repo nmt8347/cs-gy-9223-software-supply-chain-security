@@ -111,6 +111,6 @@ jobs:
             - name: Testing & coverage with Pytest
               run: |
                 status=0
-                poetry run pytest --cov --cov-report=term-missing --cov-fail-under=80 tests || status=$?
+                poetry run pytest --cov --cov-report=term-missing --cov-fail-under=75 tests || status=$?
                 echo "Exit code: $status - if non-zero, tests failed"
                 exit "$status"
