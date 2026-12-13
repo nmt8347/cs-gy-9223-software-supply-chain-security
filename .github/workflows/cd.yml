@@ -1,6 +1,16 @@
 name: CD Pipeline (nmt8347)
 
 on:
-    pull_request:
-        branches:
-            - main
+    push:
+        tags:
+            - '*'
+
+jobs:
+    build_poetry:
+        runs-on: ubuntu-latest
+    
+    generate_sbom_cyclonedx_py:
+        runs-on: ubuntu-latest
+
+    attest_sbom_upload_to_github:
+        runs-on: ubuntu-latest
