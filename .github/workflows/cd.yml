@@ -88,7 +88,6 @@ jobs:
               uses: actions/download-artifact@v4
               with:
                 name: sbom-artifacts
-                path: sbom.cdx.json
             
             - name: Download dist artifacts
               uses: actions/download-artifact@v4
@@ -100,7 +99,6 @@ jobs:
               uses: actions/download-artifact@v4
               with:
                 name: version-file
-                path: version.txt
             
             - name: Locate wheel file
               id: find-wheel
@@ -113,7 +111,7 @@ jobs:
               uses: actions/attest@v4
               with:
                 sbom-path: '${{ github.workspace }}/sbom.cdx.json'
-                subject-path: ${{ steps.find-wheel.outputs.wheel_path }}
+                subject-path: '${{ github.workspace }}/${{ steps.find-wheel.outputs.wheel_path }}'
             
             - name: Print attestation details
               run: |
