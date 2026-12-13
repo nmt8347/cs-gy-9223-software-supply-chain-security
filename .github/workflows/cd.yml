@@ -1,0 +1,6 @@
+name: CD Pipeline (nmt8347)
+
+on:
+    pull_request:
+        branches:
+            - main
