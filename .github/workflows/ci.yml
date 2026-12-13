@@ -39,6 +39,8 @@ jobs:
                 python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
             - name: Install Poetry via pipx
               run: pipx install poetry
+            - name: Install Python dependencies
+              run: poetry install
             - name: Run Flake8 for linting
               run: |
                 status=0
