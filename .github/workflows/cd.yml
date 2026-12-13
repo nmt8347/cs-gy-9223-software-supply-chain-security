@@ -78,6 +78,10 @@ jobs:
 
     attest_sbom_upload_to_github:
         runs-on: ubuntu-latest
+        permissions:
+          id-token: write
+          attestations: write
+          artifact-metadata: write
         needs: [build_poetry, generate_sbom_cyclonedx_py]
         steps:
             - name: Download SBOM artifacts
