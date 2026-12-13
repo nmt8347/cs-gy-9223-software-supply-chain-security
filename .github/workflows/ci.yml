@@ -107,7 +107,7 @@ jobs:
                 python-version: "3.11"
                 cache: "poetry"
             - name: Install Python dependencies
-              run: poetry install --no-interaction --only dev
+              run: poetry install --no-interaction
             - name: Testing & coverage with Pytest
               run: |
                 status=0
