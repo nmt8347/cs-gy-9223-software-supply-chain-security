@@ -63,14 +63,25 @@ jobs:
         steps:
             - name: Check out repository
               uses: actions/checkout@v6                 # https://github.com/actions/checkout/tree/v6/
+            - name: Install Poetry via pipx
+              run: |
+                pipx install poetry
+                poetry config virtualenvs.in-project true
             - name: Set up Python
               uses: actions/setup-python@v6             # https://github.com/actions/setup-python/tree/v6
               with:
-                python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
+                #python-version-file: 'pyproject.toml'   # Read python version from a file pyproject.toml
+                python-version: "3.11"
+                cache: "poetry"
+            - name: Install Python dependencies
+              run: poetry install --no-interaction --only dev
             - name: Run Bandit for SAST                 
-              uses: PyCQA/bandit-action@v1              # https://bandit.readthedocs.io/en/latest/ci-cd/github-actions.html
+              run: poetry run bandit -r src tests -o bandit.sarif -f sarif -c pyproject.toml
+            - name: Upload SARIF file
+              if: always()
+              uses: github/codeql-action/upload-sarif@v3  # https://github.com/github/codeql-action/tree/v3/upload-sarif; suggestion from Gemini
               with:
-                configfile: pyproject.toml              # https://github.com/PyCQA/bandit-action
+                sarif_file: bandit.sarif
 
     secret_scanning_trufflehog:
         runs-on: ubuntu-latest
