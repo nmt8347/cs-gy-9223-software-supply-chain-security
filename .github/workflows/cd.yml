@@ -102,12 +102,18 @@ jobs:
                 name: version-file
                 path: version.txt
             
+            - name: Locate wheel file
+              id: find-wheel
+              run: |
+                WHEEL_PATH=$(ls dist/*.whl | head -n 1)
+                echo "wheel_path=$WHEEL_PATH" >> "$GITHUB_OUTPUT"
+            
             - name: Attest SBOM
               id: attest_sbom
               uses: actions/attest@v4
               with:
                 sbom-path: '${{ github.workspace }}/sbom.cdx.json'
-                subject-path: '${{ github.workspace }}/dist/*.whl'
+                subject-path: ${{ steps.find-wheel.outputs.wheel_path }}
             
             - name: Print attestation details
               run: |
