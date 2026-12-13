@@ -8,6 +8,9 @@ Command-line tool that verifies entries and state of the Sigstore Rekor public t
 ## OpenSSF Scorecard
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nmt8347/cs-gy-9223-software-supply-chain-security/badge)](https://scorecard.dev/viewer/?uri=github.com/nmt8347/cs-gy-9223-software-supply-chain-security)
 
+## OpenSSF Best Practices
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18087/badge)](https://www.bestpractices.dev/projects/18087)
+
 ## Functionality
 
 | Operation | Description |
