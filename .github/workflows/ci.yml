@@ -1,15 +1,9 @@
 name: CI Pipeline (nmt8347)
 
-# Use this once testing is done
-# on:
-#     pull_request:
-#         branches:
-#             - main
-
 on:
-    push:
+    pull_request:
         branches:
-          - main
+            - main
 
 jobs:
     code_formatter_black:
