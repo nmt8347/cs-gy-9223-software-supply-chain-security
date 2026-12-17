@@ -127,3 +127,4 @@ jobs:
                     ${{ steps.attest_sbom.outputs.bundle-path }}
                     ${{ github.workspace }}/dist/*.whl
                     ${{ github.workspace }}/dist/*.tar.gz
+                    ${{ github.workspace }}/sbom.cdx.json
